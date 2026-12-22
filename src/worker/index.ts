@@ -3,6 +3,7 @@ import { LIMITS, type Bill, type ErrorCode, type Expense } from "../shared/types
 interface Env {
   DB: D1Database;
   CREATE_LIMIT: RateLimit;
+  READ_LIMIT: RateLimit;
   WRITE_LIMIT: RateLimit;
 }
 
@@ -17,7 +18,12 @@ class ApiError extends Error {
   }
 }
 
-const HEADERS = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff" };
+const HEADERS = {
+  "Cache-Control": "no-store",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+  "X-Robots-Tag": "noindex, nofollow",
+};
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers: HEADERS });
 
 /** 128 random bits: knowing the id is the only thing that gives access to a bill. */
@@ -282,6 +288,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const [, billId, resource, itemId, action] = match;
 
   if (request.method === "GET" && !resource) {
+    await allow(env.READ_LIMIT);
     // Polling clients send the version they have, so an unchanged bill costs a single row read.
     const known = url.searchParams.get("v");
     if (known) {

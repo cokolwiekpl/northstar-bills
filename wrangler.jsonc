@@ -26,6 +26,8 @@
   // Per IP, counted separately in each Cloudflare location.
   "ratelimits": [
     { "name": "CREATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    // An open bill asks for changes 12 times a minute, and many people can share one IP.
+    { "name": "READ_LIMIT", "namespace_id": "1003", "simple": { "limit": 600, "period": 60 } },
     { "name": "WRITE_LIMIT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
   ],
   // Daily removal of bills created more than 30 days ago.
