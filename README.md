@@ -1,6 +1,18 @@
-# Northstar Bills
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/bills-logo-dark.svg">
+    <img src="public/bills-logo-light.svg" alt="Northstar Bills" width="330">
+  </picture>
+</h1>
 
 Split shared expenses and see who should pay whom, in as few transfers as possible. Create a bill, send the link, and everyone adds what they paid. Nobody needs an account.
+
+<p align="center">
+  <img src="docs/screenshots/bill.png" width="200" alt="A bill: your balance at the top, shared expenses below">
+  <img src="docs/screenshots/expense.png" width="200" alt="Adding an expense split between three of four people">
+  <img src="docs/screenshots/settle.png" width="200" alt="Who pays whom, with a button to mark each transfer as paid back">
+  <img src="docs/screenshots/dark.png" width="200" alt="The same settlement in the dark theme">
+</p>
 
 ## What it does
 
