@@ -143,6 +143,7 @@ const pl = {
   themeLight: "Jasny motyw",
   themeDark: "Ciemny motyw",
   privacy: "Prywatność i zasady",
+  privacyShort: "Prywatność",
   updated: (date: string) => `Obowiązuje od ${date}.`,
 
   noConnection: "Brak połączenia. Sprawdź internet i spróbuj ponownie.",
@@ -296,6 +297,7 @@ const en: Messages = {
   themeLight: "Light theme",
   themeDark: "Dark theme",
   privacy: "Privacy and rules",
+  privacyShort: "Privacy",
   updated: (date) => `In effect since ${date}.`,
 
   noConnection: "No connection. Check your internet and try again.",

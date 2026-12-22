@@ -53,6 +53,7 @@ export function Preferences() {
           </button>
         ))}
       </div>
+      <a href="/privacy">{t.privacyShort}</a>
       <div role="group" aria-label={t.theme}>
         {themes.map(([value, label]) => (
           <button key={value} class="quiet square" aria-pressed={theme === value} aria-label={label} title={label} onClick={() => setTheme(value)}>
@@ -60,7 +61,6 @@ export function Preferences() {
           </button>
         ))}
       </div>
-      <a href="/privacy">{t.privacy}</a>
     </footer>
   );
 }
