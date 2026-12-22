@@ -168,8 +168,7 @@ summary { cursor: pointer; }
 .compact .primary { min-height: 2.75rem; }
 .amount { display: grid; gap: 0.25rem; }
 .amount .error { text-align: center; }
-.amount-line { display: flex; align-items: baseline; justify-content: center; gap: 0.25em; padding: 0.25rem 0 0.75rem; border-bottom: 1px solid var(--line); font-size: 2.25rem; line-height: 1.2; font-weight: 600; cursor: text; }
-.amount-line span { color: var(--muted); font-weight: 400; }
+.amount-line { display: flex; align-items: baseline; justify-content: center; padding: 0.25rem 0 0.75rem; border-bottom: 1px solid var(--line); font-size: 2.25rem; line-height: 1.2; font-weight: 600; cursor: text; }
 .amount-line:focus-within { border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
 .amount-line:has([aria-invalid]) { border-color: var(--minus); box-shadow: 0 1px 0 var(--minus); }
 .amount-line input { flex: 0 1 auto; width: auto; field-sizing: content; min-width: 1ch; max-width: min(16rem, 70vw); min-height: 0; padding: 0; font: inherit; caret-color: var(--accent); font-variant-numeric: tabular-nums; }

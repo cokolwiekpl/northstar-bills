@@ -60,25 +60,25 @@ export function ExpenseForm({ bill, me, expense, draft, onSaved, onDelete, onClo
   const participants = everyone.filter((id) => !form.excluded.includes(id));
   const count = participants.length;
   const all = count === everyone.length;
-  const grosze = parseAmount(form.amount);
+  const cents = parseAmount(form.amount);
   const payerKnown = everyone.includes(form.payerId);
 
   const submit = (e: Event) => {
     e.preventDefault();
     const found: Errors = {};
-    if (grosze === null) found.amount = t.needAmount;
-    else if (grosze > LIMITS.amount) found.amount = t.amountTooHigh;
+    if (cents === null) found.amount = t.needAmount;
+    else if (cents > LIMITS.amount) found.amount = t.amountTooHigh;
     if (!form.title.trim()) found.title = t.needTitle;
     if (!payerKnown) found.payer = t.needPayer;
     if (count === 0) found.split = t.needPeople;
     setErrors(found);
     const first = (["amount", "title", "payer", "split"] as const).find((k) => found[k]);
-    if (first || grosze === null) {
+    if (first || cents === null) {
       if (first === "split") setSplitOpen(true);
       document.getElementById(`expense-${first}`)?.focus();
       return;
     }
-    const input = { title: form.title.trim(), amount: grosze, payerId: form.payerId, participants };
+    const input = { title: form.title.trim(), amount: cents, payerId: form.payerId, participants };
     void run(async () => {
       onSaved(expense ? await api.editExpense(bill.id, expense.id, input) : await api.addExpense(bill.id, input), input);
       finish();
@@ -106,7 +106,6 @@ export function ExpenseForm({ bill, me, expense, draft, onSaved, onDelete, onClo
               onInput={(e) => update({ amount: e.currentTarget.value }, "amount")}
               {...invalid(errors.amount, "error-amount")}
             />
-            <span aria-hidden="true">zł</span>
           </label>
           <ErrorText id="error-amount" text={errors.amount} />
         </div>
@@ -148,8 +147,8 @@ export function ExpenseForm({ bill, me, expense, draft, onSaved, onDelete, onClo
               <span>{t.splitBetween}</span>
               <span class="value">
                 {all ? t.everyone : count === 0 ? t.pickPeople : t.someOf(count, everyone.length)}
-                {grosze !== null && count > 0 && (
-                  <small> {t.each(formatAmount(Math.round(grosze / count)), grosze % count === 0)}</small>
+                {cents !== null && count > 0 && (
+                  <small> {t.each(formatAmount(Math.round(cents / count)), cents % count === 0)}</small>
                 )}
               </span>
               <Icon name="chevron" />

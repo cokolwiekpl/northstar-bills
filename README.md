@@ -6,13 +6,13 @@ Split shared expenses and see who should pay whom, in as few transfers as possib
 
 - **No sign-up.** A bill lives at a secret link. Anyone who has the link can see and edit it.
 - **As few transfers as possible.** The result is the exact minimum for up to 16 people who still owe or are owed money, and a close approximation above that.
-- **Split between everyone or only some.** Each expense has its own list of people. Amounts are whole grosze, so nothing gets lost in rounding.
+- **Split between everyone or only some.** Each expense has its own list of people. Nothing gets lost in rounding.
 - **Settling up.** Mark a transfer as paid back and the balances update. Repayments and deleted expenses can be undone.
 - **Changes from others appear by themselves** within a few seconds.
 - **Bills disappear 30 days after they were created.**
 - **English and Polish**, light and dark theme.
 
-The currency is Polish złoty.
+Amounts have no currency, so the app works anywhere. Keep each bill in one currency.
 
 ## Privacy
 

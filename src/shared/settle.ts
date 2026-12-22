@@ -21,7 +21,7 @@ function hash(text: string): number {
 }
 
 /**
- * Splits an amount equally. Leftover grosze go to consecutive people starting at a position derived
+ * Splits an amount equally. Leftover cents go to consecutive people starting at a position derived
  * from `seed`, so every device computes the same split and the same person is not always charged extra.
  */
 export function splitEqually(amount: number, ids: readonly string[], seed: string): Map<string, number> {

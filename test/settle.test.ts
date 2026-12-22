@@ -48,7 +48,7 @@ function randomBalances(count: number, range: number, rnd: () => number) {
 }
 
 describe("splitEqually", () => {
-  it("never loses a grosz", () => {
+  it("never loses a cent", () => {
     for (let amount = 1; amount < 200; amount++) {
       for (let k = 1; k <= 7; k++) {
         const shares = [...splitEqually(amount, Array.from({ length: k }, (_, i) => `p${i}`), `s${amount}`).values()];
@@ -113,15 +113,15 @@ describe("settle", () => {
 describe("money", () => {
   it("parses Polish amounts", () => {
     expect(parseAmount("12,5")).toBe(1250);
-    expect(parseAmount("1 234.56 zł")).toBe(123456);
+    expect(parseAmount("€1 234.56")).toBe(123456);
     expect(parseAmount("0,29")).toBe(29);
     expect(parseAmount("1,234.50")).toBe(123450);
     expect(parseAmount("1,234,567.89")).toBe(123456789);
     for (const bad of ["", "0", "-5", "1,234", "abc", "1e5"]) expect(parseAmount(bad)).toBeNull();
   });
   it("formats", () => {
-    expect(formatAmount(-123405, "pl")).toBe("\u22121\u00a0234,05\u00a0zł");
-    expect(formatAmount(123456789, "en")).toBe("1,234,567.89\u00a0zł");
+    expect(formatAmount(-123405, "pl")).toBe("\u22121\u00a0234,05");
+    expect(formatAmount(123456789, "en")).toBe("1,234,567.89");
     for (const lang of ["pl", "en"] as const) expect(parseAmount(amountToInput(123405, lang))).toBe(123405);
   });
 });

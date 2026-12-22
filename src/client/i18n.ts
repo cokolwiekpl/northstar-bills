@@ -98,7 +98,7 @@ const pl = {
   // Expense form
   newExpense: "Nowy wydatek",
   editExpense: "Edytuj wydatek",
-  amountLabel: "Kwota w złotych",
+  amountLabel: "Kwota",
   amountExample: "0,00",
   whatFor: "Za co",
   whatForExample: "np. zakupy",
@@ -115,7 +115,7 @@ const pl = {
   saveChanges: "Zapisz zmiany",
   deleteExpense: "Usuń wydatek",
   needAmount: "Podaj kwotę, na przykład 45,20.",
-  amountTooHigh: "Najwyższa kwota to 1 000 000 zł.",
+  amountTooHigh: "Najwyższa kwota to 1 000 000.",
   needTitle: "Napisz, za co to było.",
   needPayer: "Wybierz, kto zapłacił.",
   needPeople: "Wybierz co najmniej jedną osobę.",
@@ -148,7 +148,7 @@ const pl = {
     invalid: () => "Nieprawidłowe dane.",
     empty: () => "Pole nie może być puste.",
     too_long: (max) => `Maksymalnie ${max} znaków.`,
-    amount: () => "Podaj kwotę od 0,01 zł do 1 000 000 zł.",
+    amount: () => "Podaj kwotę od 0,01 do 1 000 000.",
     payer: () => "Wybierz, kto zapłacił.",
     participants: () => "Wybierz co najmniej jedną osobę.",
     person_gone: () => "Tej osoby nie ma już w rachunku.",
@@ -252,7 +252,7 @@ const en: Messages = {
 
   newExpense: "New expense",
   editExpense: "Edit expense",
-  amountLabel: "Amount in złoty",
+  amountLabel: "Amount",
   amountExample: "0.00",
   whatFor: "What for",
   whatForExample: "e.g. groceries",
@@ -269,7 +269,7 @@ const en: Messages = {
   saveChanges: "Save changes",
   deleteExpense: "Delete expense",
   needAmount: "Enter an amount, for example 45.20.",
-  amountTooHigh: "The highest amount is 1,000,000 zł.",
+  amountTooHigh: "The highest amount is 1,000,000.",
   needTitle: "Say what it was for.",
   needPayer: "Pick who paid.",
   needPeople: "Pick at least one person.",
@@ -299,7 +299,7 @@ const en: Messages = {
     invalid: () => "Invalid data.",
     empty: () => "This field cannot be empty.",
     too_long: (max) => `At most ${max} characters.`,
-    amount: () => "Enter an amount from 0.01 zł to 1,000,000 zł.",
+    amount: () => "Enter an amount from 0.01 to 1,000,000.",
     payer: () => "Pick who paid.",
     participants: () => "Pick at least one person.",
     person_gone: () => "This person is no longer on the bill.",
@@ -326,8 +326,8 @@ export function applyLanguage(next: Lang) {
   document.documentElement.lang = next;
 }
 
-export const formatAmount = (grosze: number) => toText(grosze, lang);
-export const amountToInput = (grosze: number) => toInput(grosze, lang);
+export const formatAmount = (cents: number) => toText(cents, lang);
+export const amountToInput = (cents: number) => toInput(cents, lang);
 
 const locale = () => (lang === "pl" ? "pl" : "en-GB");
 export const shortDate = (time: number) =>

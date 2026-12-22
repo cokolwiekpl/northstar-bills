@@ -30,7 +30,7 @@ export interface Expense {
   /** "transfer" is a repayment: payerId sent the money to participants[0]. */
   kind: "expense" | "transfer";
   title: string;
-  /** Grosze, always an integer. */
+  /** Cents, always an integer. The app does not know the currency. */
   amount: number;
   payerId: string;
   participants: string[];
@@ -53,7 +53,7 @@ export const LIMITS = {
   billName: 80,
   personName: 40,
   title: 100,
-  /** 1 000 000 zł in grosze. */
+  /** 1 000 000.00 in cents. */
   amount: 100_000_000,
   /** Counted from creation; editing a bill does not extend it. */
   retentionDays: 30,
