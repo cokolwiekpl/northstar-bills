@@ -30,7 +30,7 @@ Amounts have no currency, so the app works anywhere. Keep each bill in one curre
 
 ## Privacy
 
-There are no accounts, no analytics and no cookies. The server stores the bill name, the names people type in, and the expenses. The browser remembers recently opened bills, who you are on each of them, the language and the theme. The link is the only protection, so share it only with people on the bill.
+There are no accounts, no analytics and no cookies. The server stores the bill name, the nicknames or names people type in, and the expenses. The app suggests using nicknames. The browser remembers recently opened bills, who you are on each of them, the language and the theme. The link is the only protection, so share it only with people on the bill.
 
 The app has a [privacy and rules page](https://northstar-bills.s-kumor.com/privacy) in both languages.
 

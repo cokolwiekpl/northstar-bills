@@ -27,8 +27,8 @@ const pl = () => (
     <h2>Co zapisujemy</h2>
     <ul>
       <li>
-        <strong>Na serwerze:</strong> nazwę rachunku, wpisane imiona, wydatki, zwroty i daty ich dodania. Imiona mogą być zmyślone,
-        wystarczy, że znajomi się rozpoznają.
+        <strong>Na serwerze:</strong> nazwę rachunku, wpisane nicki lub imiona, wydatki, zwroty i daty ich dodania. Najlepiej używać
+        nicków, wystarczy, że znajomi się rozpoznają.
       </li>
       <li>
         <strong>Adres IP:</strong> służy tylko do dostarczenia strony i ograniczenia liczby zapytań. Nie zapisujemy go przy rachunku.
@@ -43,7 +43,7 @@ const pl = () => (
     <p>
       Dane są potrzebne tylko do tego, żeby rozliczyć wspólne wydatki i chronić aplikację przed nadużyciami. Podstawą jest prawnie
       uzasadniony interes (art. 6 ust. 1 lit. f RODO): udostępnienie działającego narzędzia osobom, które chcą się rozliczyć.
-      Podanie danych jest dobrowolne. Imię na rachunku mógł wpisać ktoś inny, kto ma link.
+      Podanie danych jest dobrowolne. Nick lub imię na rachunku mógł wpisać ktoś inny, kto ma link.
     </p>
 
     <h2>Gdzie są dane i jak długo</h2>
@@ -66,6 +66,7 @@ const pl = () => (
     <h2>Zasady korzystania</h2>
     <ul>
       <li>Wysyłaj link tylko osobom, które mają widzieć rachunek. Innego zabezpieczenia nie ma.</li>
+      <li>Używaj nicków zamiast imion i nazwisk, zwłaszcza gdy wpisujesz inne osoby.</li>
       <li>Nie wpisuj haseł, numerów kont ani innych poufnych danych.</li>
       <li>Nie umieszczaj treści bezprawnych i nie zakłócaj działania aplikacji. Takie rachunki mogą zostać usunięte.</li>
       <li>
@@ -93,8 +94,8 @@ const en = () => (
     <h2>What is stored</h2>
     <ul>
       <li>
-        <strong>On the server:</strong> the bill name, the names typed in, expenses, repayments and the dates they were added. The
-        names can be made up, as long as your friends recognise each other.
+        <strong>On the server:</strong> the bill name, the nicknames or names typed in, expenses, repayments and the dates they were
+        added. Nicknames are best, as long as your friends recognise each other.
       </li>
       <li>
         <strong>IP address:</strong> used only to deliver the page and to limit the number of requests. It is not stored with the bill.
@@ -108,7 +109,7 @@ const en = () => (
     <h2>Why, and on what legal basis</h2>
     <p>
       The data is needed only to settle shared expenses and to protect the app from abuse. The legal basis is legitimate interest
-      (Article 6(1)(f) GDPR): offering a working tool to people who want to settle up. Giving the data is voluntary. A name on a bill
+      (Article 6(1)(f) GDPR): offering a working tool to people who want to settle up. Giving the data is voluntary. A nickname or name on a bill
       may have been entered by someone else who has the link.
     </p>
 
@@ -133,6 +134,7 @@ const en = () => (
     <h2>Rules of use</h2>
     <ul>
       <li>Send the link only to people who should see the bill. There is no other protection.</li>
+      <li>Use nicknames instead of full names, especially when you enter other people.</li>
       <li>Do not enter passwords, account numbers or other confidential data.</li>
       <li>Do not post illegal content or disrupt the app. Such bills may be deleted.</li>
       <li>

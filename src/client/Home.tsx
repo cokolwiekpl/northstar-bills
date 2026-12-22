@@ -66,9 +66,10 @@ export function Home() {
           />
           <ErrorText id="error-name" text={errors.name} />
         </div>
-        <fieldset>
+        <fieldset aria-describedby="nick-hint">
           <legend>{t.whoShares}</legend>
           <div class="stack">
+            <p id="nick-hint" class="hint">{t.nickHint}</p>
             {people.map((p, i) => (
               <input
                 key={i}
