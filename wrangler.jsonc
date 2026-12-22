@@ -3,6 +3,10 @@
   "name": "northstar-bills",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // Your own copy: put your domain here, or remove "routes" and set "workers_dev" to true.
+  "routes": [{ "pattern": "northstar-bills.s-kumor.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
@@ -12,8 +16,10 @@
     {
       "binding": "DB",
       "database_name": "northstar-bills",
-      // Placeholder used only locally. Replace with the id printed by `wrangler d1 create northstar-bills`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Your own copy: replace with the id printed by `wrangler d1 create northstar-bills`.
+      "database_id": "365bddb4-d7b5-466e-92ed-608573223aeb",
+      // Names the local database; it does not exist on Cloudflare.
+      "preview_database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
   ],

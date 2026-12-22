@@ -7,6 +7,8 @@
 
 Split shared expenses and see who should pay whom, in as few transfers as possible. Create a bill, send the link, and everyone adds what they paid. Nobody needs an account.
 
+Try it at **[northstar-bills.s-kumor.com](https://northstar-bills.s-kumor.com)**.
+
 <p align="center">
   <img src="docs/screenshots/bill.png" width="200" alt="A bill: your balance at the top, shared expenses below">
   <img src="docs/screenshots/expense.png" width="200" alt="Adding an expense split between three of four people">
@@ -51,7 +53,8 @@ The app is one Cloudflare Worker with static files and a D1 database.
 1. `npm install`
 2. `npx wrangler login`
 3. `npx wrangler d1 create northstar-bills`, then put the printed `database_id` into `wrangler.jsonc`
-4. `npm run deploy`
+4. In the same file, replace `northstar-bills.s-kumor.com` with a domain you have on Cloudflare, or remove `routes` and set `workers_dev` to `true` to get a free `workers.dev` address
+5. `npm run deploy`
 
 The last command builds the app, creates or updates the tables and publishes the Worker. Use it for later updates too.
 
