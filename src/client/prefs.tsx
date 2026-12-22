@@ -60,6 +60,7 @@ export function Preferences() {
           </button>
         ))}
       </div>
+      <a href="/privacy">{t.privacy}</a>
     </footer>
   );
 }

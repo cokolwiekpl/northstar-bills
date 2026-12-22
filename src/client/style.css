@@ -207,11 +207,19 @@ summary { cursor: pointer; }
 .split-actions button { padding-inline: 0.75rem; font-size: 0.875rem; }
 button.small { min-height: 2rem; padding: 0.125rem 0.625rem; font-size: 0.875rem; }
 
+/* ---- privacy page ---- */
+.prose { padding: 1.25rem 1rem; display: grid; gap: 0.75rem; overflow-wrap: anywhere; }
+.prose h2 { font-size: 1.0625rem; }
+.prose h2:not(:first-child) { margin-top: 0.75rem; }
+.prose ul { padding-left: 1.25rem; display: grid; gap: 0.5rem; list-style: disc; }
+.prose a { color: var(--accent); }
+
 /* ---- language and theme ---- */
 .prefs { max-width: 35rem; margin: 0 auto; padding: 0 1rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
 .prefs div { display: flex; }
 .prefs div:first-child { margin-left: -0.75rem; }
 .prefs div:last-child { margin-right: -0.75rem; }
+.prefs a { width: 100%; padding-block: 0.5rem; font-size: 0.875rem; color: var(--muted); }
 .prefs button { padding-inline: 0.75rem; font-size: 0.875rem; font-weight: 400; }
 .prefs [aria-pressed="true"] { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .prefs .square[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }

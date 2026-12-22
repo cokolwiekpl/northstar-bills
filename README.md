@@ -32,6 +32,8 @@ Amounts have no currency, so the app works anywhere. Keep each bill in one curre
 
 There are no accounts, no analytics and no cookies. The server stores the bill name, the names people type in, and the expenses. The browser remembers recently opened bills, who you are on each of them, the language and the theme. The link is the only protection, so share it only with people on the bill.
 
+The app has a [privacy and rules page](https://northstar-bills.s-kumor.com/privacy) in both languages.
+
 ## Run it locally
 
 You need Docker.
@@ -54,7 +56,8 @@ The app is one Cloudflare Worker with static files and a D1 database.
 2. `npx wrangler login`
 3. `npx wrangler d1 create northstar-bills`, then put the printed `database_id` into `wrangler.jsonc`
 4. In the same file, replace `northstar-bills.s-kumor.com` with a domain you have on Cloudflare, or remove `routes` and set `workers_dev` to `true` to get a free `workers.dev` address
-5. `npm run deploy`
+5. In `src/client/Privacy.tsx`, replace the name, the email address and the date with your own, and check that the text is true for your copy
+6. `npm run deploy`
 
 The last command builds the app, creates or updates the tables and publishes the Worker. Use it for later updates too.
 
